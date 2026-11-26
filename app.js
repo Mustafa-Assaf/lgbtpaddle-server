@@ -19,7 +19,7 @@ app.get("/",(req,res) => {
     res.json("All good in here")
 });
 
-const indexRouter = require("./routes/index.routes");
+const indexRouter = require("./routes/index.routes.js");
 app.use("/api",indexRouter)
 
 const handleErrors = require("./errors")
