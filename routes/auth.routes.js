@@ -23,7 +23,6 @@ router.post("/signup", async(req,res) => {
     if (!email || !password) {
         return res.status(400).json({message:"Email and password are required"})
     }
-
     // password format
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)\S{6,20}$/
     if(passwordRegex.test(password) === false) {
@@ -75,12 +74,8 @@ router.post("/signup", async(req,res) => {
             expiresIn: "1d"
         }
     )
-
-<<<<<<< HEAD
     console.log("SIGNUP ROUTE REACHED")
-
-=======
->>>>>>> dca4771381ba141093d36ce009f409f0831cbe44
+    
     return res.status(201).json({
         message: "Account created successfully",
         token,

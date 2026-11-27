@@ -1,48 +1,27 @@
+
 {
-<<<<<<< HEAD
-    "name": "lgbtpaddle-server",
-    "version": "1.0.0",
-    "description": "Backend for the LGBTQ Padel booking application",
-    "main": "server.js",
-    "scripts": {
-        "start": "node server.js",
-        "dev": "node --watch server.js"
-    },
-    "dependencies": {
-        "bcryptjs": "^2.4.3",
-        "cors": "^2.8.5",
-        "dotenv": "^16.4.5",
-        "express": "^4.21.2",
-        "jsonwebtoken": "^9.0.2",
-        "mongoose": "^8.9.5"
-    },
-    "devDependencies": {
-        "nodemon": "^3.1.9"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "ISC",
-    "type": "commonjs"
-=======
   "name": "lgbtpaddle-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Backend for the LGBTQ Padel booking application",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.1",
-    "morgan": "^1.12.1"
-  }
->>>>>>> dca4771381ba141093d36ce009f409f0831cbe44
+  "type": "commonjs"
 }

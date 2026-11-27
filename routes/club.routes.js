@@ -48,7 +48,46 @@ router.post("/", async(req,res)=> {
     })
 
     console.log("New club created")
-    
+
     res.status(201).json(newClub)
 
+})
+
+// updating a club 
+
+router.patch("/:clubId", async(req,res)=> {
+
+    const {clubId} = req.params
+    
+    const updatedClub = await Club.findByIdAndUpdate(
+        clubId,
+        req.body,
+        {new:true, runValidators: true}
+    );
+
+    if(!updatedClub) {
+        return res.status(404).json({
+            message:"Club not found!"
+        })
+    }
+
+    res.status(200).json(updatedClub)
+})
+
+// deleting a club 
+
+router.delete("/:clubId", async(req,res) => {
+    const { clubId } = req.params;
+
+    const deletedClub = await Club.findByIdAndDelete(clubId)
+
+    if(!deletedClub) {
+        return res.status(404).json({message:"Club not found"}
+        )
+    }
+
+    res.status(200).json({
+        message:"Club deleted successfully",
+        deletedClub
+    })
 })
