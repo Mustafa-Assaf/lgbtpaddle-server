@@ -1,6 +1,10 @@
 const {Schema, model } = require ("mongoose")
 
+<<<<<<< HEAD
 const clubSchema = new Schema(
+=======
+const clubSchema = newSchema(
+>>>>>>> dca4771381ba141093d36ce009f409f0831cbe44
     {
         name:{
             type: String, 
@@ -42,6 +46,10 @@ const clubSchema = new Schema(
     }
 )
 
+<<<<<<< HEAD
 const Club = model("Club", clubSchema)
+=======
+const Club = model("Club", modelSchema)
+>>>>>>> dca4771381ba141093d36ce009f409f0831cbe44
 
 module.exports = Club

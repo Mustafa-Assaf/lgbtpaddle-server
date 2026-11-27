@@ -5,7 +5,11 @@ const config = require("./config");
 config(app);
 
 const connectDB = require("./db")
+<<<<<<< HEAD
 app.use(async(req,res, next) => {
+=======
+app.use(async(req,res) => {
+>>>>>>> dca4771381ba141093d36ce009f409f0831cbe44
     try {
         await connectDB();
         next();

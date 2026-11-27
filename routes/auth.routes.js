@@ -76,8 +76,11 @@ router.post("/signup", async(req,res) => {
         }
     )
 
+<<<<<<< HEAD
     console.log("SIGNUP ROUTE REACHED")
 
+=======
+>>>>>>> dca4771381ba141093d36ce009f409f0831cbe44
     return res.status(201).json({
         message: "Account created successfully",
         token,
