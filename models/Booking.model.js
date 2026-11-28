@@ -1,6 +1,6 @@
 const {Schema, model} = require("mongoose")
 
-const bookingSchema = newSchema(
+const bookingSchema = new Schema(
     {
         user:{
             type: Schema.Types.ObjectId,
