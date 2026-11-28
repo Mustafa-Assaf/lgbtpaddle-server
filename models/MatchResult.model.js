@@ -16,7 +16,7 @@ const matchResultsSchema = new Schema (
         players: [
             {
                 user: {
-                    user: Schema.Types.ObjectId,
+                    type: Schema.Types.ObjectId,
                     ref:"User",
                     required: true
                 }, 
@@ -45,6 +45,11 @@ const matchResultsSchema = new Schema (
     {
         timestamps: true
     }
+);
+
+matchResultsSchema.index(
+    {session: 1, slotId: 1},
+    {unique: true}
 )
 
 const MatchResult = model("MatchResult", matchResultsSchema)

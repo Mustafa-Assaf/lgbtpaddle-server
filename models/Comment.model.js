@@ -3,13 +3,13 @@ const { Schema, model} = require ("mongoose")
 const commentSchema = new Schema(
     {
         user:{
-            type:String, 
+            type:Schema.Types.ObjectId, 
             ref:"User",
             required: true
         },
 
         session:{
-            type:String, 
+            type:Schema.Types.ObjectId, 
             ref:"Session",
             required: true
         },
