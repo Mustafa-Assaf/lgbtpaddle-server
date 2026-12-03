@@ -1,102 +1,158 @@
+
 const express = require("express");
 const router = express.Router();
 
-const Session = require("../models/Session.model")
-const Club = require("../models/Club.model")
+const Session = require("../models/Session.model");
+const Club = require("../models/Club.model");
 
-const { verifyToken, verifyAdmin} = require("../middlewares/auth.middlewares")
+const { verifyToken, verifyAdmin } = require("../middlewares/auth.middlewares");
 
 
-// getting all sessions 
+// Getting all sessions
 
-router.get("/", async (req,res) => {
+router.get("/", async (req, res) => {
+    try {
+        const allSessions = await Session.find()
+            .populate("club")
+            .sort({ date: 1 });
 
-    const allSessions = await Session.find();
+        return res.status(200).json(allSessions);
 
-    res.status(200).json(allSessions);
-})
+    } catch (error) {
+        console.log("Error getting sessions:", error);
 
-// get a single session 
-
-router.get("/:sessionId", async(req,res) => {
-    const {sessionId} = req.params
-
-    const oneSession = await Session.findById(sessionId)
-
-    if(!oneSession) {
-        return res.status(404).json({
-            message:"Session not found"
-        })
+        return res.status(500).json({
+            message: "Unable to retrieve sessions"
+        });
     }
+});
 
-    res.status(200).json(oneSession)
-})
 
-// creating a new session 
+// Getting a single session
 
-router.post("/", verifyToken, verifyAdmin, async(req,res) => {
-    
-    const { club, date, price, slots} = req.body
+router.get("/:sessionId", async (req, res) => {
+    try {
+        const { sessionId } = req.params;
 
-    const existingClub = await Club.findById(club);
+        const oneSession = await Session.findById(sessionId)
+            .populate("club");
 
-    if(!existingClub){
-        return res.status(404).json({message:"Club not found"})
-    };
-    
-    const newSession = await Session.create({
-        club, 
-        date,
-        price,
-        slots, 
-        createdBy: req.payload.userId
-    })
+        if (!oneSession) {
+            return res.status(404).json({
+                message: "Session not found"
+            });
+        }
 
-    res.status(201).json({
-        message:"Session created successfully",
-        session: newSession
-    })
-})
+        return res.status(200).json(oneSession);
 
-//updating a session
+    } catch (error) {
+        console.log("Error getting session:", error);
 
-router.patch("/:sessionId", verifyToken, verifyAdmin, async(req,res) => {
-
-    const {sessionId} = req.params;
-
-    const updatedData = req.body;
-
-    const updatedSession = await Session.findByIdAndUpdate(
-        sessionId,
-        updatedData,
-        {new: true, runValidators:true}
-    );
-
-    if(!updatedSession){
-        return res.status(404).json({message:"Session not found"})
-
+        return res.status(500).json({
+            message: "Unable to retrieve session"
+        });
     }
+});
 
-    return res.status(200).json({
-        message:"Session updated successfully",
-        session:updatedSession
-    })
-})
 
-router.delete("/:sessionId", verifyToken, verifyAdmin, async (req,res) => {
+// Creating a new session
 
-    const {sessionId} = req.params
+router.post("/", verifyToken, verifyAdmin, async (req, res) => {
+    try {
+        const { club, date, price, slots } = req.body;
 
-    const deletedSession = await Session.findByIdAndDelete(sessionId);
+        const existingClub = await Club.findById(club);
 
-    if(!deletedSession) {
-        res.status(404).json({message:"Session not found"})
+        if (!existingClub) {
+            return res.status(404).json({
+                message: "Club not found"
+            });
+        }
+
+        const newSession = await Session.create({
+            club,
+            date,
+            price,
+            slots,
+            createdBy: req.payload.userId
+        });
+
+        return res.status(201).json({
+            message: "Session created successfully",
+            session: newSession
+        });
+
+    } catch (error) {
+        console.log("Error creating session:", error);
+
+        return res.status(500).json({
+            message: "Unable to create session"
+        });
     }
+});
 
-    return res.status(200).json({
-        message:"Session successfully deleted",
-        session: deletedSession
-    })
-})
+
+// Updating a session
+
+router.patch("/:sessionId", verifyToken, verifyAdmin, async (req, res) => {
+    try {
+        const { sessionId } = req.params;
+        const updatedData = req.body;
+
+        const updatedSession = await Session.findByIdAndUpdate(
+            sessionId,
+            updatedData,
+            { new: true, runValidators: true }
+        ).populate("club");
+
+        if (!updatedSession) {
+            return res.status(404).json({
+                message: "Session not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Session updated successfully",
+            session: updatedSession
+        });
+
+    } catch (error) {
+        console.log("Error updating session:", error);
+
+        return res.status(500).json({
+            message: "Unable to update session"
+        });
+    }
+});
+
+
+// Deleting a session
+
+router.delete("/:sessionId", verifyToken, verifyAdmin, async (req, res) => {
+    try {
+        const { sessionId } = req.params;
+
+        const deletedSession = await Session.findByIdAndDelete(sessionId);
+
+        if (!deletedSession) {
+            return res.status(404).json({
+                message: "Session not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Session successfully deleted",
+            session: deletedSession
+        });
+
+    } catch (error) {
+        console.log("Error deleting session:", error);
+
+        return res.status(500).json({
+            message: "Unable to delete session"
+        });
+    }
+});
+
 
 module.exports = router;
