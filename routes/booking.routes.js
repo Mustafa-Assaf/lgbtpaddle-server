@@ -7,8 +7,53 @@ const Session = require("../models/Session.model");
 
 const { verifyToken } = require("../middlewares/auth.middlewares");
 
+// Get availability for every slot in a session
 
-// Getting the logged-in user's bookings
+router.get("/availability/:sessionId", async (req, res) => {
+    try {
+        const { sessionId } = req.params;
+
+        const session = await Session.findById(sessionId);
+
+        if (!session) {
+            return res.status(404).json({
+                message: "Session not found"
+            });
+        }
+
+        const availability = await Promise.all(
+            session.slots.map(async (slot) => {
+                const bookedCount = await Booking.countDocuments({
+                    session: sessionId,
+                    slotId: slot._id,
+                    status: "confirmed"
+                });
+
+                return {
+                    slotId: slot._id,
+                    bookedCount,
+                    maxPlayers: slot.maxPlayers,
+                    spotsLeft: Math.max(
+                        0,
+                        slot.maxPlayers - bookedCount
+                    )
+                };
+            })
+        );
+
+        return res.status(200).json(availability);
+
+    } catch (error) {
+        console.log("Error getting availability:", error);
+
+        return res.status(500).json({
+            message: "Unable to retrieve slot availability"
+        });
+    }
+});
+
+
+// Get the logged-in user's bookings
 
 router.get("/", verifyToken, async (req, res) => {
     try {
@@ -38,7 +83,7 @@ router.get("/", verifyToken, async (req, res) => {
 });
 
 
-// Making a booking
+// Make a booking
 
 router.post("/", verifyToken, async (req, res) => {
     try {
@@ -139,6 +184,70 @@ router.post("/", verifyToken, async (req, res) => {
 
         return res.status(500).json({
             message: "Something went wrong while making your booking"
+        });
+    }
+});
+
+
+// Cancel a booking (the booking owner only)
+
+router.delete("/:bookingId", verifyToken, async (req, res) => {
+    try {
+        const { bookingId } = req.params;
+        const userId = req.payload.userId;
+
+        const booking = await Booking.findOne({
+            _id: bookingId,
+            user: userId
+        });
+
+        if (!booking) {
+            return res.status(404).json({
+                message: "Booking not found"
+            });
+        }
+
+        if (booking.status !== "confirmed") {
+            return res.status(400).json({
+                message: "This booking is not active"
+            });
+        }
+
+        // Mark the booking as cancelled
+
+        booking.status = "cancelled";
+        await booking.save();
+
+        // Reopen the slot if it was previously full
+
+        const session = await Session.findById(booking.session);
+
+        if (session) {
+            const slot = session.slots.id(booking.slotId);
+
+            if (slot && slot.status === "full") {
+                const confirmedBookings = await Booking.countDocuments({
+                    session: booking.session,
+                    slotId: booking.slotId,
+                    status: "confirmed"
+                });
+
+                if (confirmedBookings < slot.maxPlayers) {
+                    slot.status = "open";
+                    await session.save();
+                }
+            }
+        }
+
+        return res.status(200).json({
+            message: "Reservation cancelled successfully"
+        });
+
+    } catch (error) {
+        console.log("Error cancelling booking:", error);
+
+        return res.status(500).json({
+            message: "Unable to cancel reservation"
         });
     }
 });

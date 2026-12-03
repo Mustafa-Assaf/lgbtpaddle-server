@@ -97,7 +97,20 @@ async function seedDatabase() {
             ["Jamie Parker", "jamie@padelgbt.demo"],
             ["Rafael Santos", "rafael@padelgbt.demo"],
             ["Chris Taylor", "chris@padelgbt.demo"],
-            ["Ben Carter", "ben@padelgbt.demo"]
+            ["Ben Carter", "ben@padelgbt.demo"],
+            ["Marc Vidal", "marc.vidal@padelgbt.demo"],
+            ["Samir Haddad", "samir.haddad@padelgbt.demo"],
+            ["Pablo Ruiz", "pablo.ruiz@padelgbt.demo"],
+            ["Adam Khoury", "adam.khoury@padelgbt.demo"],
+            ["Nico Ferrer", "nico.ferrer@padelgbt.demo"],
+            ["Tomas Silva", "tomas.silva@padelgbt.demo"],
+            ["Karim Nasser", "karim.nasser@padelgbt.demo"],
+            ["Hugo Laurent", "hugo.laurent@padelgbt.demo"],
+            ["Enzo Moretti", "enzo.moretti@padelgbt.demo"],
+            ["Alex Moreno", "alex.moreno@padelgbt.demo"],
+            ["Julien Moreau", "julien.moreau@padelgbt.demo"],
+            ["Matteo Ricci", "matteo.ricci@padelgbt.demo"]
+
         ]
 
         const players = []
