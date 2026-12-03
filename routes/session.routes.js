@@ -18,7 +18,7 @@ router.get("/", async (req,res) => {
 
 // get a single session 
 
-router.get("/sessionId", async(req,res) => {
+router.get("/:sessionId", async(req,res) => {
     const {sessionId} = req.params
 
     const oneSession = await Session.findById(sessionId)
